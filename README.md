@@ -8,14 +8,15 @@ A demonstration dashboard for post-abortion care (PAC) indicators in Uganda.
 
 ## What it shows
 
-Six tabs: Overview, Training, Facilities, Women's care, Data collection and All indicators. Filters cover region and level of care.
+Six report pages: Overview, Training, Facilities, Women's care, Data collection and All indicators. Filter by region, level of care or quarter, or click a region on the map or a bar. Play steps through the quarters. The arrow on each card opens it in focus mode. There is a light and a dark theme.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `index.html`, `style.css`, `dashboard.js` | The page and its charts |
-| `runtime.js` | Loads the data and applies the filters |
+| `index.html`, `style.css` | The page and its design |
+| `app.js` | Loads the data, applies the filters and draws the visuals |
+| `fonts/` | Open Sans and Barlow Semi Condensed (SIL Open Font Licence) |
 | `data/quarterly.json`, `facilities.json`, `breakdowns.json`, `trends.json`, `fieldwork.json` | Made-up sample data |
 | `data/targets.json` | Suggested sample size for each tool |
 | `data/indicators.json` | The 36 indicators, with targets |
