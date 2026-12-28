@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uganda post-abortion care dashboard (sample data)</title>
+<meta name="description" content="Demonstration dashboard for post-abortion care indicators in Uganda. All programme results are made-up sample data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="pac">
+<div class="banner"><p><b>Sample data.</b> No PAC data have been collected yet. Every figure here is made up to show how the dashboard will work, except the published study results on the Facilities tab and the indicator definitions. Do not quote the sample figures.</p></div>
+<header><h1>Uganda Post-Abortion Care Programme</h1>
+<p style="margin-top:8px">In <b data-draw="qnow" data-source="latest" data-field="quarter">—</b>, <b data-draw="v" data-code="R1" data-source="latest" data-field="shown" data-where="code=R1">—</b> of sample facilities were ready to give basic PAC on the day of the visit, and <b data-draw="v" data-code="Q2" data-source="latest" data-field="shown" data-where="code=Q2">—</b> of audited women got every standard of care.</p></header>
+<div class="bar">
+<div class="tabs" role="tablist" aria-label="Dashboard sections">
+<button class="tab" role="tab" data-tab="overview" aria-selected="true">Overview</button><button class="tab" role="tab" data-tab="training" aria-selected="false">Training</button><button class="tab" role="tab" data-tab="facilities" aria-selected="false">Facilities</button><button class="tab" role="tab" data-tab="care" aria-selected="false">Women's care</button><button class="tab" role="tab" data-tab="fieldwork" aria-selected="false">Data collection</button><button class="tab" role="tab" data-tab="indicators" aria-selected="false">All indicators</button></div>
+<div class="filters"><label>Region<select class="dash-select" id="f-region"><option value="">All regions</option><option>Central</option><option>Eastern</option><option>Northern</option><option>Western</option></select></label>
+<label>Level of care<select class="dash-select" id="f-level"><option value="">All levels</option><option>HC III</option><option>HC IV</option><option>Hospital</option><option>Private or NGO</option></select></label></div></div>
+<p class="mut">Region changes every sample chart. Level of care changes the Overview, the facility table, certified providers and the indicator table.</p>
+
+<section id="overview">
+<div class="tiles" id="headline-tiles">
+<div class="card tile" id="t-cert" data-embeddable><div class="lab">Providers trained and certified, total so far</div><div class="num" data-draw="v" data-code="T1" data-source="latest" data-field="shown" data-where="code=T1">—</div><div class="meter" data-draw="meter" data-code="T1"></div><p class="mut" data-draw="sub" data-code="T1">—</p></div>
+<div class="card tile" id="t-comp" data-embeddable><div class="lab">Trained providers at 80% or more on the skills check</div><div class="num" data-draw="v" data-code="T3" data-source="latest" data-field="shown" data-where="code=T3">—</div><div class="meter" data-draw="meter" data-code="T3"></div><p class="mut" data-draw="sub" data-code="T3">—</p></div>
+<div class="card tile" id="t-ready" data-embeddable><div class="lab">Facilities ready to the national standard</div><div class="num" data-draw="v" data-code="R1" data-source="latest" data-field="shown" data-where="code=R1">—</div><div class="meter" data-draw="meter" data-code="R1"></div><p class="mut" data-draw="sub" data-code="R1">—</p></div>
+<div class="card tile" id="t-women" data-embeddable><div class="lab">Women treated this quarter</div><div class="num" data-draw="v" data-code="Q1" data-source="latest" data-field="shown" data-where="code=Q1">—</div><div class="meter" data-draw="meter" data-code="Q1"></div><p class="mut" data-draw="sub" data-code="Q1">—</p></div>
+<div class="card tile" id="t-standard" data-embeddable><div class="lab">Women managed to every clinical standard</div><div class="num" data-draw="v" data-code="Q2" data-source="latest" data-field="shown" data-where="code=Q2">—</div><div class="meter" data-draw="meter" data-code="Q2"></div><p class="mut" data-draw="sub" data-code="Q2">—</p></div>
+<div class="card tile" id="t-fp" data-embeddable><div class="lab">Women who chose and got a modern method</div><div class="num" data-draw="v" data-code="Q7" data-source="latest" data-field="shown" data-where="code=Q7">—</div><div class="meter" data-draw="meter" data-code="Q7"></div><p class="mut" data-draw="sub" data-code="Q7">—</p></div>
+<div class="card tile" id="t-24h" data-embeddable><div class="lab">Arrived within 24 hours of severe signs</div><div class="num" data-draw="v" data-code="C1" data-source="latest" data-field="shown" data-where="code=C1">—</div><div class="meter" data-draw="meter" data-code="C1"></div><p class="mut" data-draw="sub" data-code="C1">—</p></div>
+<div class="card tile" id="t-acc" data-embeddable><div class="lab">Facilities where DHIS2 matches the register</div><div class="num" data-draw="v" data-code="D2" data-source="latest" data-field="shown" data-where="code=D2">—</div><div class="meter" data-draw="meter" data-code="D2"></div><p class="mut" data-draw="sub" data-code="D2">—</p></div>
+</div>
+<div class="two">
+<div class="card" id="map-card" data-embeddable><h2>Where facilities are ready</h2><p class="mut">Each dot is a sample facility, placed at random in its district. Ready means all six basic PAC functions could be done that day.</p><div class="plot" style="min-height:380px" data-draw="map" data-source="shown_facilities uganda_map"></div></div>
+<div class="card" id="alerts-card" data-embeddable><h2>Control room: act on these first</h2><p class="mut">Where one region falls furthest below the national result this quarter.</p><div class="alerts" data-draw="alerts" data-source="alerts"></div></div>
+</div>
+<div class="card" id="trend-card" data-embeddable><h2>Progress towards target</h2><p class="mut">Solid line: sample result each quarter. Dashed line: Year 5 target.</p><div class="minis">
+<div><h3>Competent on skills check</h3><div class="plot" style="min-height:150px" data-draw="spark" data-code="T3" data-source="series"></div></div>
+<div><h3>Facilities ready</h3><div class="plot" style="min-height:150px" data-draw="spark" data-code="R1" data-source="series"></div></div>
+<div><h3>Managed to standard</h3><div class="plot" style="min-height:150px" data-draw="spark" data-code="Q2" data-source="series"></div></div>
+<div><h3>Modern method accepted</h3><div class="plot" style="min-height:150px" data-draw="spark" data-code="Q7" data-source="series"></div></div>
+<div><h3>Referrals completed</h3><div class="plot" style="min-height:150px" data-draw="spark" data-code="C2" data-source="series"></div></div>
+<div><h3>Accurate PAC data</h3><div class="plot" style="min-height:150px" data-draw="spark" data-code="D2" data-source="series"></div></div></div></div>
+</section>
+
+<section id="training" hidden>
+<div class="two">
+<div class="card" id="chain-card" data-embeddable><h2>From certificate to practice</h2><p class="mut">Certified providers who go on to practise and stay competent, latest quarter.</p><div class="plot" data-draw="chain" data-source="latest"></div></div>
+<div class="card" id="cadre-card" data-embeddable><h2>Skills check passed, by cadre</h2><p class="mut">Share scoring 80% or more with every critical step done.</p><div class="plot" data-draw="bars" data-chart="cadre" data-source="shares"></div></div>
+<div class="card" id="missed-card" data-embeddable><h2>MVA critical steps most often missed</h2><p class="mut">Share of assessments where the step was missed. Use it to plan the next practice session.</p><div class="plot" data-draw="bars" data-chart="missed" data-sorted="1" data-source="shares"></div></div>
+<div class="card" id="train-region" data-embeddable><h2>Certified providers by region</h2><p class="mut">Running total. The programme target is 3,000 nationally.</p><div class="plot" data-draw="certreg" data-source="cert_region"></div></div>
+</div></section>
+
+<section id="facilities" hidden>
+<div class="two">
+<div class="card" id="sig-card" data-embeddable><h2>Done in the last six months, and ready today</h2><p class="mut">The space between the dots is care a woman may not get when she arrives.</p><div class="plot" data-draw="signal" data-source="shares"></div></div>
+<div class="card" id="stock-card" data-embeddable><h2>Facilities that ran out in the quarter</h2><p class="mut">Any day out of stock counts.</p><div class="plot" data-draw="bars" data-chart="stock" data-sorted="1" data-source="shares"></div></div></div>
+<div class="card" id="pub-card" data-embeddable><h2>Real figures: basic PAC readiness in published studies</h2><p class="mut"><b>Published results, not sample data.</b> Definitions and years differ, so use these for context, not ranking. Uganda's bars are in colour.</p><div class="plot" data-draw="published" data-source="published"></div></div>
+<div class="card" id="fac-card" data-embeddable><h2>Facility status</h2><p class="mut">Not ready first, then lowest standard of care. Codes starting SMP are invented.</p><div class="scroll"><table data-source="facility_table" data-row-key="code"><thead><tr><th data-field="code">Facility</th><th data-field="district">District</th><th data-field="level">Level</th><th data-field="ready_word">Basic PAC today</th><th data-field="missing">Missing functions</th><th data-field="kits">Working MVA kits</th><th data-field="stockout_days">Stock-out days</th><th data-field="standard">Audit score, %</th><th data-field="accurate">Data accurate</th></tr></thead><tbody data-draw="facrows"></tbody></table></div></div>
+</section>
+
+<section id="care" hidden>
+<div class="two">
+<div class="card" id="std-card" data-embeddable><h2>Which standards are met</h2><p class="mut">Case note audit, women to whom the standard applied.</p><div class="plot" data-draw="bars" data-chart="standards" data-sorted="1" data-source="shares"></div></div>
+<div class="card" id="delay-card" data-embeddable><h2>Time from severe signs to arrival</h2><p class="mut">Client exit interviews. The goal is 75% within 24 hours.</p><div class="plot" data-draw="bars" data-chart="delay" data-source="shares"></div></div>
+<div class="card" id="method-card" data-embeddable><h2>How the uterus was emptied</h2><p class="mut">Share of evacuations each quarter. Sharp curettage should fall towards zero.</p><div class="plot" data-draw="stack" data-chart="method" data-source="mix"></div></div>
+<div class="card" id="sev-card" data-embeddable><h2>How ill women were on arrival</h2><p class="mut">Share of women each quarter, by severity.</p><div class="plot" data-draw="stack" data-chart="severity" data-source="mix"></div></div>
+<div class="card" id="eq-card" data-embeddable><h2>Who arrives within 24 hours</h2><p class="mut">Groups with fewer than 5 women are hidden to protect privacy.</p><div class="plot" data-draw="bars" data-chart="equity" data-source="shares"></div></div>
+<div class="card" id="fp-card" data-embeddable><h2>Methods chosen</h2><p class="mut">Among women who left with a modern method.</p><div class="plot" data-draw="bars" data-chart="fpmix" data-sorted="1" data-source="shares"></div></div>
+</div></section>
+
+<section id="fieldwork" hidden>
+<div class="two">
+<div class="card" id="tool-card" data-embeddable><h2>Baseline progress by tool</h2><p class="mut">Completed records only, against the planned sample. Test, partial and refused records are left out. </p><div class="plot" data-draw="tools" data-source="tool_progress"></div></div>
+<div class="card" id="day-card" data-embeddable><h2>Records completed each day</h2><p class="mut">All tools together, 30 days of fieldwork.</p><div class="plot" data-draw="days" data-source="daily"></div></div></div>
+<div class="card" id="dq-card" data-embeddable><h2>Records to check</h2><p class="mut">Flags are prompts to look again, not findings about anyone. Results stay provisional until the study lead confirms them.</p><div class="scroll"><table data-source="tool_progress" data-row-key="name"><thead><tr><th data-field="name">Tool</th><th data-field="all">All submissions</th><th data-field="completed">Completed</th><th data-field="target">Target</th><th data-field="shown">Progress</th><th data-field="dup">Same record ID</th><th data-field="nogps">No location</th><th data-field="fast">Too fast</th></tr></thead><tbody data-draw="toolrows"></tbody></table></div></div>
+</section>
+
+<section id="indicators" hidden>
+<div class="card" id="ind-card" data-embeddable><h2>The 36 indicators</h2><p class="mut">Definitions and targets are real. The sample column is made up. Indicators collected yearly, or not yet started, show a dash.</p><div class="scroll" style="max-height:620px"><table data-source="indicator_table" data-row-key="code"><thead><tr><th data-field="code">Code</th><th data-field="name">Indicator</th><th data-field="sample">Sample result</th><th data-field="target">Year 5 target</th><th data-field="baseline">Known baseline</th><th data-field="tool">Data from</th><th data-field="often">How often</th><th data-field="origin">Origin</th></tr></thead><tbody data-draw="indrows"></tbody></table></div></div>
+<div class="card" id="method-notes"><h2>How this works</h2><dl>
+<dt>Counting rule</dt><dd>Only real records with final status "Completed" count. All submissions are shown beside them on the Data collection tab.</dd>
+<dt>Ready</dt><dd>All six basic functions possible on the day: antibiotics, uterotonics, IV fluids, uterine evacuation, short-acting contraception and referral.</dd>
+<dt>Accurate</dt><dd>The DHIS2 figure is within 10% of an independent recount of the register.</dd>
+<dt>Privacy</dt><dd>No names, no client locations and no group smaller than five. Facility results are for support and supervision, not for publication.</dd>
+<dt>What it does not show</dt><dd>Whether a pregnancy was ended on purpose, or anything about it. The tools never ask.</dd>
+<dt>Going live</dt><dd>When the forms are running, a scheduled export from KoboToolbox replaces each sample file. The charts stay the same.</dd></dl></div>
+</section>
+<footer class="mut"><p>Sample data only. District boundaries: Uganda Bureau of Statistics, simplified. Published readiness figures: papers retrieved from PubMed, listed in <a href="data/published.json">the data file</a>. Files and method: <a href="https://github.com/odoema/uganda-pac-dashboard">GitHub</a>.</p></footer>
+</div>
+<script src="d3.min.js"></script>
+<script src="runtime.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
