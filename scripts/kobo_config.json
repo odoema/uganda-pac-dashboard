@@ -1,0 +1,5 @@
+{
+  "_note": "KoboToolbox form ids for the nine PAC tools. They are not secret. The API token is stored only as the KOBO_TOKEN repository secret.",
+  "assets": {"1": "aKfBAsHD8aL5m7pbucjaZp", "2": "atFX3bHbgaP4SCCSYEo7AB", "3": "a9i6v7UbioWijQ9xSzaWAZ", "4": "ahncsgMpWhWAG8kVJuMNME", "5": "amyQDVuFpZpP7r6MYQiv6r", "6": "aEUk3Xk5Nqq5CoAGhfrsuy", "7": "aaWLcsv54CHhAEK6gkCxmZ", "8": "avGncbH3Gb4DarXrMbPXQ7", "9": "aKyXaD8poKE29dXzAqCCCr"},
+  "fast_minutes": {"1": 15, "2": 10, "3": 5, "4": 8, "5": 8, "6": 3, "7": 5, "8": 1, "9": 5}
+}

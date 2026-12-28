@@ -1,0 +1,53 @@
+name: Live totals from KoboToolbox
+
+# Reads the nine PAC forms every 5 minutes and publishes totals only, as live.json on the "live" branch.
+# That branch holds one commit, replaced each time, so earlier totals are not kept.
+# A run lasts about 5.5 hours; the schedule starts the next one. Needs the KOBO_TOKEN repository secret.
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/kobo-live.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kobo-live
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh every 5 minutes
+        env:
+          KOBO_TOKEN: ${{ secrets.KOBO_TOKEN }}
+          KOBO_SERVER: ${{ vars.KOBO_SERVER || 'https://kf.kobotoolbox.org' }}
+        run: |
+          if [ -z "$KOBO_TOKEN" ]; then echo "::warning::KOBO_TOKEN is not set yet, so nothing was read."; exit 0; fi
+          python scripts/test_kobo_live.py
+          git config user.name "kobo-live"
+          git config user.email "actions@users.noreply.github.com"
+          git worktree add --detach ../live >/dev/null
+          cd ../live && git checkout -q --orphan live && git rm -rfq . && cd - >/dev/null
+          end=$(( $(date +%s) + 19800 )); fails=0
+          while :; do
+            if python scripts/kobo_live.py ../live/live.json; then
+              fails=0
+              ( cd ../live && git add live.json && { git rev-parse -q --verify HEAD >/dev/null && git commit -q --amend -m "Live totals" || git commit -q -m "Live totals"; } && git push -qf origin live ) || echo "Push failed; trying again next round."
+            else
+              fails=$(( fails + 1 )); echo "Refresh failed ($fails)."
+              if [ "$fails" -ge 6 ]; then echo "::error::KoboToolbox could not be read six times in a row."; exit 1; fi
+            fi
+            [ "$(date +%s)" -ge "$end" ] && break
+            sleep 300
+          done
