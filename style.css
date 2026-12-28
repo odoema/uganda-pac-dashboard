@@ -144,3 +144,7 @@ dt{font-weight:600}dd{margin:1px 0 0;color:var(--mut)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.rail,.slicers,.tools,.exp{display:none}.app{display:block}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(max-width:1380px){.slicers{position:static}}
+@media(max-width:1180px) and (min-width:721px){#facilities>[id^="g-"],#training>.kpi,#care>.kpi,#fieldwork>.kpi{grid-column:span 6}.kpi .l{min-height:0}}
+@media(max-width:1000px) and (min-width:721px){#c-signal,#c-heat,#c-stock,#c-chain,#c-cadre,#c-std,#c-fp{grid-column:span 12}}
+@media(min-width:1181px) and (max-width:1380px){.app{grid-template-columns:184px minmax(0,1fr)}.rail{padding:18px 8px}.seg button{padding:7px 8px}.slicers{column-gap:10px}}
